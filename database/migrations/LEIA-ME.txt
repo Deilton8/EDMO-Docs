@@ -1,0 +1,2 @@
+Migrações para bases de dados JÁ instaladas (instalações novas não precisam de nada).
+Execute o ficheiro .sql no phpMyAdmin (separador SQL) UMA ÚNICA VEZ, depois de fazer backup.

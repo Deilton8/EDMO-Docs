@@ -1,0 +1,112 @@
+/* EDMO Docs — folhas dos documentos (ecrã + impressão A4). */
+
+.sheet-wrap { overflow-x: auto; padding: .5rem 0 1.5rem; }
+
+.sheet {
+  --sheet-navy: #1c2f5a;
+  --sheet-blue: #2e5493;
+  --sheet-light: #eef4fb;
+  --sheet-line: #b9c4d6;
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 14mm 12mm;
+  background: #fff;
+  color: #111;
+  font: 10.5pt/1.4 Georgia, "Times New Roman", serif;
+  box-shadow: 0 4px 24px rgba(16, 24, 40, .18);
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+  overflow: hidden;
+}
+.sheet--receipt, .sheet--delivery { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 10.5pt; }
+
+.sheet * { box-sizing: border-box; }
+.sheet h2, .sheet h3, .sheet p { margin: 0; }
+
+/* Cabeçalho */
+.sheet__head { display: flex; justify-content: space-between; align-items: stretch; gap: 8mm; padding-bottom: 4mm; border-bottom: 2px solid var(--sheet-navy); }
+.sheet__head--plain { border-bottom: 0; padding-bottom: 0; }
+.sheet__company { display: flex; gap: 5mm; align-items: center; }
+.sheet__logo { width: 38mm; height: auto; }
+.sheet__company-info { display: flex; flex-direction: column; font-size: 9pt; line-height: 1.35; }
+.sheet__company-info strong { font-size: 11pt; color: var(--sheet-navy); }
+.sheet__title-box { text-align: right; align-self: center; }
+.sheet__title { font-size: 22pt; letter-spacing: .08em; color: var(--sheet-navy); }
+.sheet__number { font-size: 13pt; font-weight: 700; }
+.sheet__via { display: inline-block; margin-top: 1mm; padding: .5mm 3mm; border: 1px solid var(--sheet-navy); border-radius: 3px; font-size: 8.5pt; letter-spacing: .1em; color: var(--sheet-navy); }
+
+/* Faixa de título (recibo / nota de entrega) */
+.sheet__band { display: flex; justify-content: space-between; align-items: center; background: var(--sheet-navy); color: #fff; padding: 3mm 5mm; border-radius: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet__band-title { font-size: 17pt; letter-spacing: .12em; font-weight: 700; }
+.sheet__band-number { font-size: 12pt; font-weight: 700; background: var(--sheet-blue); padding: 1mm 4mm; border-radius: 2px; }
+
+/* Blocos de informação */
+.sheet__row { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.sheet__row--totals { align-items: start; }
+.sheet__box { border: 1px solid var(--sheet-line); border-radius: 2px; padding: 3mm 4mm; }
+.sheet__box-title { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .1em; color: var(--sheet-blue); margin-bottom: 1.5mm; font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+.sheet__strong { font-weight: 700; font-size: 11.5pt; margin-bottom: 1mm; }
+.kv { margin: 0; display: grid; gap: .6mm; }
+.kv__row { display: grid; grid-template-columns: 26mm 1fr; gap: 2mm; }
+.kv dt { color: #4b5565; font-size: 9pt; }
+.kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Tabelas */
+.sheet__table { width: 100%; border-collapse: collapse; }
+.sheet__table th { background: var(--sheet-navy); color: #fff; text-align: left; font-size: 9pt; padding: 2mm 2.5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+.sheet__table td { padding: 2mm 2.5mm; border-bottom: 1px solid #dfe5ee; vertical-align: top; }
+.sheet__table tbody tr:nth-child(even) td { background: #f6f9fd; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet__table tr { break-inside: avoid; }
+.c-qty { width: 18mm; text-align: center; }
+.c-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sheet__mini { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.sheet__mini th { text-align: left; background: var(--sheet-light); padding: 1.2mm 2mm; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet__mini td { padding: 1.2mm 2mm; border-bottom: 1px solid #e5eaf2; }
+.sheet__mini .c-num { text-align: right; }
+
+/* Totais */
+.sheet__totals { display: grid; gap: 0; border: 1px solid var(--sheet-line); }
+.sheet__totals > div { display: flex; justify-content: space-between; padding: 1.6mm 3.5mm; border-bottom: 1px solid #e5eaf2; font-variant-numeric: tabular-nums; }
+.sheet__totals > div:last-child { border-bottom: 0; }
+.sheet__grand { background: var(--sheet-navy); color: #fff; font-weight: 700; font-size: 11.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Extenso / referente */
+.sheet__amount { display: grid; gap: 3mm; border: 1px solid var(--sheet-line); border-left: 4px solid var(--sheet-blue); padding: 3mm 4mm; background: var(--sheet-light); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet__label { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .1em; color: var(--sheet-blue); font-weight: 700; }
+.sheet__words { font-size: 12pt; font-weight: 700; }
+
+.sheet__notes, .sheet__banks, .sheet__note { font-size: 9.5pt; }
+.sheet__note { padding: 2.5mm 4mm; border: 1px dashed var(--sheet-line); background: #fbfcfe; }
+
+/* Assinaturas */
+.sheet__signatures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14mm; margin-top: auto; padding-top: 12mm; text-align: center; font-size: 9.5pt; }
+.sheet__signatures--three { grid-template-columns: 1fr 1fr 40mm; align-items: end; }
+.sheet__sign-line { display: block; border-bottom: 1px solid #333; height: 12mm; margin-bottom: 1.5mm; }
+.sheet__sign-box { display: block; border: 1px dashed #777; height: 24mm; margin-bottom: 1.5mm; }
+
+/* Rodapé */
+.sheet__footer { margin-top: auto; text-align: center; font-size: 8pt; color: #555; border-top: 1px solid var(--sheet-line); padding-top: 2mm; }
+.sheet__signatures + .sheet__footer { margin-top: 6mm; }
+.sheet__end { margin-top: 1mm; letter-spacing: .12em; }
+
+/* Marca de água (rascunho / anulado) */
+.sheet__watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 700 90pt/1 Arial, sans-serif; letter-spacing: .06em; transform: rotate(-30deg); z-index: 5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet__watermark--draft { color: rgba(100, 116, 139, .16); }
+.sheet__watermark--cancelled { color: rgba(180, 35, 24, .2); }
+
+@media (max-width: 900px) {
+  .sheet-wrap { margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; }
+  .sheet { margin: 0; }
+}
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; }
+  .topbar, .no-print, .skip-link, .alert, .dialog, .doc-toolbar, .linked, .form-actions { display: none !important; }
+  .container { padding: 0 !important; max-width: none !important; }
+  .sheet-wrap { overflow: visible; padding: 0; margin: 0; }
+  .sheet { box-shadow: none; margin: 0; width: 210mm; min-height: 297mm; page-break-after: auto; }
+}

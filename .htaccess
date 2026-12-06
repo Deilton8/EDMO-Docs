@@ -1,0 +1,22 @@
+# EDMO Docs — .htaccess da RAIZ do projecto.
+#
+# Só é necessário se enviou o projecto inteiro para dentro de public_html
+# (instalação "plano B"). Na instalação recomendada, em que o domínio aponta
+# directamente para a pasta /public, este ficheiro nunca é lido.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nunca servir código, configuração, dados ou testes.
+    RewriteRule ^(app|config|database|storage|tests)(/|$) - [F,L]
+
+    # Tudo o resto é encaminhado para a pasta public/.
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "\.(md|sql|lock|log|bak|ini|json|dist)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,7 @@
+/config/local.php
+/storage/installed.lock
+/storage/logs/*.log
+/storage/sessions/*
+/storage/uploads/*
+!/storage/*/.htaccess
+!/storage/*/.gitkeep
